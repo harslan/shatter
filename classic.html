@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5f0">
+<title>SHATTER — One tap. 30 seconds.</title>
+<style>
+@font-face{font-family:Race;src:url(BarlowCondensed_700Bold_Italic.ttf)}@font-face{font-family:Grotesk;src:url(SpaceGrotesk_700Bold.ttf)}@font-face{font-family:DM;src:url(DMMono_400Regular.ttf)}
+:root{--red:#ee263e;--ink:#17171c;--sheet:#f7f5f0}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;position:fixed;touch-action:none;overscroll-behavior:none;color:var(--ink);background:var(--sheet);font-family:Grotesk,Arial,sans-serif}
+main,canvas{width:100%;height:100%;position:absolute;inset:0}canvas{touch-action:none;cursor:pointer}button{cursor:pointer;touch-action:manipulation;font:inherit;border:0;background:transparent;padding:0;color:inherit}button:focus-visible,canvas:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+header{position:absolute;inset:max(env(safe-area-inset-top),clamp(16px,4vh,60px)) 4.2vw auto;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+h1{font:clamp(32px,3.45vw,68px)/1 Race,Impact,sans-serif;letter-spacing:-.03em;margin:0;display:flex;align-items:center;gap:.22em}h1 svg{width:.92em;height:1em;fill:var(--red)}
+nav,#record{display:flex;align-items:center}nav{gap:10px}nav button{pointer-events:auto}nav button,.close{border:1.3px solid #1a171942;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;background:#ffffff20}
+nav button:hover,.close:hover{background:#fff9}svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#record{gap:10px;margin-right:18px}#record div{display:flex;align-items:center;gap:9px;font:15px DM,monospace;letter-spacing:.06em}#record strong{font:24px Grotesk;letter-spacing:-.05em}
+#action{position:absolute;bottom:max(4.9%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);text-align:center;width:96%;pointer-events:none}
+#strike,.primary,.secondary{background:var(--ink);color:white;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:16px;font:26px/1 Race,sans-serif;letter-spacing:.035em;padding:0 38px;height:clamp(55px,7.4vh,82px);box-shadow:0 5px 0 var(--red),0 12px 24px #320f181a;transition:transform .08s,box-shadow .08s;pointer-events:auto}
+#strike{min-width:clamp(220px,21vw,330px);font-size:clamp(25px,3.6vh,46px)}#strike kbd{border:1.2px solid #ffffff85;border-bottom-width:3px;border-radius:5px;font:13px DM,monospace;letter-spacing:.055em;padding:5px 10px}
+#strike.pressed,#strike:active,.primary:active{box-shadow:0 1px 0 var(--red);transform:translateY(4px)}#instruction{font:clamp(14px,1.9vh,19px) Grotesk,sans-serif;letter-spacing:-.02em;margin:clamp(13px,2.1vh,24px) 0 0}#instruction b{font-weight:400;color:#cc172e}
+#screen{position:absolute;inset:0;background:#f7f5f0dd;backdrop-filter:blur(13px);display:grid;place-items:center;overflow:auto;touch-action:pan-y;padding:24px}
+.panel{width:min(435px,95%);text-align:center;margin:auto}#report{width:min(470px,99%)}
+.eyebrow{font:14px DM,monospace;letter-spacing:.1em;text-transform:uppercase}.ribbon{color:#d71537;display:flex;justify-content:center;align-items:center;gap:12px}.ribbon:before,.ribbon:after{content:"";width:28px;height:2px;background:currentColor}
+h2{font:clamp(64px,12vh,150px)/.94 Race,sans-serif;letter-spacing:-.035em;margin:16px 0}h2#final{font-size:clamp(88px,16vh,175px);margin-bottom:12px}
+p{line-height:1.45;font-size:16px}#stats{display:flex;justify-content:space-evenly;margin:20px 0 26px;padding:16px 0;border:solid #1c1a2140;border-width:1px 0}#stats span{display:block;font:12px DM;letter-spacing:.05em;text-transform:uppercase;margin-top:4px}#stats strong{font:32px/1 Race}
+.primary,.secondary{width:100%;font-size:24px;height:54px}.secondary{background:transparent;color:var(--ink);box-shadow:none;border:1px solid #1e161c50;font:15px Grotesk;padding:0 8px;gap:6px}.secondary:hover{background:white}.row{display:flex;gap:10px;margin-top:18px}.link{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;margin-top:22px;border-bottom:1px solid #24222c77;padding-bottom:2px}.link svg{height:17px;width:17px}#copyText{width:100%;font:14px DM;padding:10px;user-select:text;-webkit-user-select:text}
+#notice{margin:14px 0 0;font:14px Grotesk}#replayBar{position:absolute;bottom:5%;left:0;right:0;text-align:center}#replayBar .secondary{width:auto;padding:0 25px;background:#fffefa}#replayBar p{margin:0 auto 8px;font:14px DM}#endline{font-size:16px;margin:0}
+#touch{display:none}[hidden]{display:none!important}.visually{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(pointer:coarse),(max-width:670px){#touch{display:inline}#strike kbd{display:none}#strike{gap:6px;min-width:min(264px,80vw)}}
+@media(max-width:710px){header{inset:max(env(safe-area-inset-top),19px) 5vw auto}nav{gap:7px}nav button{width:38px;height:38px}#record{gap:4px;margin-right:6px}#record strong{font:18px Grotesk}#record div{font-size:0;gap:0}nav svg{width:19px}#record svg{width:16px}#action{bottom:max(5%,env(safe-area-inset-bottom))}#screen{padding:18px 10px}}
+@media(max-height:600px){header{top:12px}h1{font-size:28px}nav button{width:34px;height:34px}nav svg{width:17px}#record div{font-size:12px}#record strong{font-size:18px}#action{bottom:3.6%}#strike{height:40px;min-width:155px;font-size:21px;padding:0 20px}#strike kbd{padding:2px 8px;font-size:11px}#instruction{font-size:13px;margin-top:10px}#screen{padding:14px}h2#final{font-size:64px;margin:5px auto}#stats{padding:6px 0;margin:8px auto}#stats strong{font-size:24px}.primary,.secondary{height:40px}.row{margin-top:12px}.link{margin-top:10px}p{margin:6px 0}#replayBar{bottom:1%}}
+@media(max-width:710px){#record div{font-size:0}}@media(max-width:360px){h1{font-size:24px}nav{gap:5px}#record{margin-right:2px}#record strong{font-size:15px}}
+</style></head><body><main>
+<canvas id="stage" aria-label="Shatter. Tap or press space as the black needle crosses the colored zone. Aim for the middle."></canvas>
+<header id="head"><h1><svg viewBox="0 0 48 46" stroke="none" style="stroke:none"><path d="M1 39 16 5h13ZM14 41 32 5h13ZM28 41 47 19 38 41Z"/></svg>SHATTER</h1>
+<nav><div id="record" title="Personal best"><svg viewBox="0 0 24 24"><path d="M6 3H18V8Q18 15 12 16Q6 15 6 8ZM6 5H2Q2 12 7 12M18 5H22Q22 12 17 12M12 16V20M7 21H17"/></svg><div>BEST<strong id="best">0</strong></div></div>
+<button id="sound" aria-label="Mute sound" title="Mute sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button>
+<button id="menu" aria-label="How to play" title="How to play"><svg viewBox="0 0 24 24"><path id="menuIcon" d="M8 9a4 4 0 1 1 6 3.5q-2 1-2 3M12 19v.1" stroke-width="2.5"/></svg></button></nav></header>
+<div id="action"><button id="strike"><kbd>SPACE</kbd><span id="touch">TAP TO</span> STRIKE</button><p id="instruction">Hit the <b>red zone</b> as the needle passes.</p></div>
+<div id="screen" hidden>
+<section id="help" class="panel" hidden><div class="eyebrow ribbon">SHATTER</div><h2 id="helpTitle">HOW TO PLAY</h2>
+<p>Tap anywhere or press Space when the black needle enters the colored arc. The white mark is a perfect hit.</p>
+<p>Break each gem to reveal the next. Consecutive hits multiply your points. A miss breaks your streak and briefly locks the needle.</p><p>Every player gets the same pattern each day. You have 30 seconds.</p>
+<button class="primary" id="resume">GOT IT</button><button class="link" id="restart">Restart round</button></section>
+<section id="report" class="panel" hidden>
+<div class="eyebrow ribbon" id="outcome">TIME'S UP</div><h2 id="final">0</h2><p id="endline"></p>
+<div id="stats"></div><button class="primary" id="again">PLAY AGAIN</button>
+<div class="row"><button class="secondary" id="watch"><svg viewBox="0 0 24 24"><path d="M6 4L20 12 6 20Z"/></svg>Replay</button><button class="secondary" id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3H15V4"/></svg>Copy result</button></div>
+<button class="link" id="movie"><svg viewBox="0 0 24 24"><path d="M12 3V16M7 11L12 16 17 11M3 17V21H21V17"/></svg>Save vertical highlight</button>
+<p id="notice" role="status" hidden></p><textarea id="copyText" readonly hidden></textarea></section>
+</div><div id="replayBar" hidden><p id="playInfo"></p><button id="closePlay" class="secondary">Back to results</button></div><div id="status" class="visually" role="status"></div></main>
+<script src="forms.js"></script><script src="old-impact.js"></script><script src="old-art.js"></script><script src="old-movie.js"></script><script src="old-shatter.js"></script></body></html>
